@@ -1,0 +1,79 @@
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playora</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b24;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px;background:#1e1240}
+h1{color:#d795ff;margin:0;font-size:36px}
+main{padding:18px;padding-bottom:100px;max-width:600px;margin:auto}
+.banner{background:linear-gradient(120deg,#6426c9,#2838a0);padding:24px;border-radius:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+button{color:white;background:#251744;border:1px solid #9254df;border-radius:16px;padding:20px;font-size:17px;cursor:pointer}
+.icon{display:block;font-size:40px;margin-bottom:10px}
+nav{position:fixed;bottom:0;width:100%;display:flex;background:#201237;padding:8px 4px env(safe-area-inset-bottom,8px)}
+nav button{flex:1;padding:12px 2px;font-size:12px;border:0;background:none}
+.room{display:block;width:100%;margin-bottom:12px;text-align:left}
+[hidden]{display:none!important}
+#notice{color:#dfbaff;min-height:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 Playora</h1>
+<p>Oyna, sohbet et, arkadaş edin.</p>
+</header>
+<main>
+<section id="home">
+<div class="banner">
+<h2>Playora'ya hoş geldin!</h2>
+<p>Eğlence ve arkadaşlık bir arada.</p>
+</div>
+<h2>🎮 Oyun salonu</h2>
+<div class="grid">
+<button onclick="soon('Okey')"><span class="icon">🀄</span>Okey</button>
+<button onclick="soon('101 Okey')"><span class="icon">🎯</span>101 Okey</button>
+<button onclick="soon('Dama')"><span class="icon">♟️</span>Dama</button>
+<button onclick="soon('Ludo')"><span class="icon">🎲</span>Ludo</button>
+<button onclick="soon('Şarkı bilme')"><span class="icon">🎵</span>Şarkı Bilme</button>
+<button onclick="soon('Uçak oyunu')"><span class="icon">✈️</span>Uçak Oyunu</button>
+</div>
+</section>
+<section id="chat" hidden>
+<h2>💬 Sohbet odaları</h2>
+<button class="room" onclick="soon('Genel sohbet')">💬 Genel sohbet</button>
+<button class="room" onclick="soon('Okey severler')">🎲 Okey severler</button>
+<button class="room" onclick="soon('Müzik odası')">🎵 Müzik odası</button>
+<button class="room" onclick="soon('Arkadaşlık')">💜 Arkadaşlık</button>
+</section>
+<section id="profile" hidden>
+<h2>👤 Profil</h2>
+<p>Misafir oyuncu</p>
+<p>Üyelik sistemi henüz hazır değil.</p>
+</section>
+<p id="notice" role="status"></p>
+</main>
+<nav>
+<button onclick="show('home')">🏠 Ana sayfa</button>
+<button onclick="show('home')">🎮 Oyunlar</button>
+<button onclick="show('chat')">💬 Sohbet</button>
+<button onclick="show('profile')">👤 Profil</button>
+</nav>
+<script>
+function show(id){
+['home','chat','profile'].forEach(function(x){
+document.getElementById(x).hidden=x!==id;
+});
+document.getElementById('notice').textContent='';
+window.scrollTo(0,0);
+}
+function soon(name){
+document.getElementById('notice').textContent=name+' - Yakında!';
+document.getElementById('notice').scrollIntoView({block:'nearest'});
+}
+</script>
+</body>
+</html>
